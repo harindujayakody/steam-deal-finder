@@ -5,6 +5,6 @@
   "description": "Chrome extension: real landed LKR cost for Steam purchases, region comparison, IsThereAnyDeal history, and installment-plan alerts.",
   "type": "module",
   "scripts": {
-    "test": "node test/run.mjs"
+    "test": "node test/storage.mjs && node test/fx-fallback.mjs && node test/run.mjs"
   }
 }
