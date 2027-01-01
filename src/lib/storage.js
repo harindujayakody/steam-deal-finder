@@ -40,7 +40,7 @@ export async function getSettings() {
   // One-time migration: a key saved in sync by an older version is moved to
   // local storage and scrubbed from sync, so it stops being uploaded/synced.
   if (stored?.itad?.key) {
-    if (!key) {
+    if (typeof localKey !== 'string') {
       key = stored.itad.key;
       await chrome.storage.local.set({ [ITAD_KEY]: key });
     }
@@ -55,15 +55,15 @@ export async function getSettings() {
 
 export async function setSettings(patch) {
   const { itad, ...rest } = patch || {};
-  if (itad && typeof itad.key === 'string') {
-    // Route the secret to on-device-only storage; it never touches sync.
-    await chrome.storage.local.set({ [ITAD_KEY]: itad.key });
-  }
   const current = await getSettings();
-  const next = mergeSettings({ ...current, ...rest });
-  next.itad = { ...next.itad, key: '' }; // never persist the key in sync
+  const key = typeof itad?.key === 'string' ? itad.key : current.itad.key;
+  if (typeof itad?.key === 'string') {
+    await chrome.storage.local.set({ [ITAD_KEY]: key });
+  }
+  const next = mergeSettings({ ...current, ...rest, itad: { ...current.itad, ...itad } });
+  next.itad.key = ''; // never persist the key in sync
   await chrome.storage.sync.set({ [SETTINGS_KEY]: next });
-  return { ...next, itad: { ...next.itad, key: itad?.key ?? current.itad.key ?? '' } };
+  return { ...next, itad: { ...next.itad, key } };
 }
 
 export async function getWatchlist() {

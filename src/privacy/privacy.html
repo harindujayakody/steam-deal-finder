@@ -307,7 +307,7 @@
         <strong>No Browsing Activity Tracking:</strong> The Extension does not track, log, or monitor your web browsing history. It functions only when you view Steam store pages (<code>store.steampowered.com</code>) to display currency conversions.
       </li>
       <li>
-        <strong>Local Device Storage (<code>chrome.storage</code>):</strong> All user settings (alert triggers, watchlist items, custom exchange rate overrides, and optional API keys) are stored locally on your device. This data is never sent to us or any central server. Your optional IsThereAnyDeal API key is kept in on-device-only storage (<code>chrome.storage.local</code>) and is never synced to your Google account or other devices; other settings use Chrome sync so they follow your profile.
+        <strong>Local Device Storage (<code>chrome.storage</code>):</strong> Your optional IsThereAnyDeal API key is stored in <code>chrome.storage.local</code> on this device and is sent to IsThereAnyDeal when needed. Other settings use Chrome sync and may be synced through your Google account. Watchlist and cached prices use local storage. This data is not sent to us. A key saved by an older version in Chrome sync is moved to local storage on first settings read and removed from the current synced settings.
       </li>
     </ul>
   </section>

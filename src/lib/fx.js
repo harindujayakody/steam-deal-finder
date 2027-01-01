@@ -39,7 +39,7 @@ export async function getRates({ force = false } = {}) {
         if (!res.ok) throw new Error(`${source.name} HTTP ${res.status}`);
         const json = await res.json();
         const lkr = json?.rates?.LKR;
-        if (typeof lkr !== 'number') throw new Error(`${source.name} returned no LKR rate`);
+        if (typeof lkr !== 'number' || !Number.isFinite(lkr) || lkr <= 0) throw new Error(`${source.name} returned no LKR rate`);
 
         // exchangerate.fun stamps `timestamp` (unix seconds); er-api uses
         // `time_last_update_unix` (unix seconds) or `time_last_update` (string).
